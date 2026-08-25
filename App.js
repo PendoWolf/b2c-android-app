@@ -1,6 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useState } from 'react';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useMemo, useState } from "react";
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -10,19 +10,25 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from "react-native";
+import { PendoSDK, NavigationLibraryType } from "rn-pendo-sdk";
 
-const STORAGE_KEY = 'clearlist-todos';
+const STORAGE_KEY = "clearlist-todos";
+
+PendoSDK.setup(
+  "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhY2VudGVyIjoidXMiLCJrZXkiOiI1MzNkMmJmY2Q2ZDY2OWE1ZDcyOTdmZDIwZDRhNTNlYmQxMDRhOTg2ZGEyNTkxOWZlZjIxYmQ4ZmVlMTJhY2E3MmQxNjNjOTY2MjJlMjRlZWZmZDYxOGVkNDE4MmEwZWFjMGVmNWZiYTNiNjA3MjExYzg5MTA1MTBhNTc1ZTEyOTI2NWQ5NzFkYmFjOTFkYzM0ZGNlYWMyZDU1ODI1ZDI3YmU2NDExMTY4MzcwYzI5OWIyNzU0OWU3YzA5MDdhMDMuNWUwNzZkNDk3NmZkMDliNzU2MWQzNWE5MmQ1ODU4ZjQuYjcxYTkxMWNhMzgzNzJmNTk5ZWIzNzQwODBlMGFiOTNjYjVjNWU3MjA5ODE3NzE1ZjY4YjljM2Y4NjkwMDc0ZiJ9.UbmINPG9I6KtpXHm8vKxtcuY0jPFL4AKJR7IZ4o2zViWfQCwjqwmGu503yYlTEaGwOz_HV5UYlh_lrFicmYgfdxpyRW6rVv-AAcb6LeFCWH_y4--CGZlO0Kr5OY58_s5YYQBQu3NGbRlzHQvEGVUFKZDSCfP5DbETV8C8JJXlOI",
+  { library: NavigationLibraryType.Other },
+);
 const FILTERS = [
-  ['all', 'All'],
-  ['active', 'Active'],
-  ['done', 'Done'],
+  ["all", "All"],
+  ["active", "Active"],
+  ["done", "Done"],
 ];
 
 export default function App() {
   const [todos, setTodos] = useState([]);
-  const [text, setText] = useState('');
-  const [filter, setFilter] = useState('all');
+  const [text, setText] = useState("");
+  const [filter, setFilter] = useState("all");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -40,6 +46,7 @@ export default function App() {
       }
     }
 
+    PendoSDK.startSession("anonymous", "", {}, {});
     loadTodos();
   }, []);
 
@@ -52,8 +59,8 @@ export default function App() {
   const visibleTodos = useMemo(
     () =>
       todos.filter((todo) => {
-        if (filter === 'active') return !todo.done;
-        if (filter === 'done') return todo.done;
+        if (filter === "active") return !todo.done;
+        if (filter === "done") return todo.done;
         return true;
       }),
     [filter, todos],
@@ -74,7 +81,7 @@ export default function App() {
       },
       ...current,
     ]);
-    setText('');
+    setText("");
   }
 
   function toggleTodo(id) {
@@ -99,7 +106,7 @@ export default function App() {
         <Pressable
           accessibilityRole="checkbox"
           accessibilityState={{ checked: item.done }}
-          accessibilityLabel={`${item.done ? 'Mark incomplete' : 'Complete'} ${item.text}`}
+          accessibilityLabel={`${item.done ? "Mark incomplete" : "Complete"} ${item.text}`}
           onPress={() => toggleTodo(item.id)}
           style={styles.todoContent}
         >
@@ -129,13 +136,13 @@ export default function App() {
   const countLabel =
     remaining === 0
       ? todos.length === 0
-        ? 'No tasks yet'
-        : 'All clear'
+        ? "No tasks yet"
+        : "All clear"
       : `${remaining} left`;
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
       style={styles.app}
     >
       <StatusBar style="dark" />
@@ -149,7 +156,9 @@ export default function App() {
         <View style={styles.hero}>
           <Text style={styles.brand}>Clearlist</Text>
           <Text style={styles.title}>What needs doing?</Text>
-          <Text style={styles.lede}>Add a task, check it off, keep moving.</Text>
+          <Text style={styles.lede}>
+            Add a task, check it off, keep moving.
+          </Text>
         </View>
 
         <View style={styles.composer}>
@@ -243,16 +252,16 @@ export default function App() {
 const styles = StyleSheet.create({
   app: {
     flex: 1,
-    backgroundColor: '#eef8f3',
-    paddingTop: Platform.OS === 'android' ? 44 : 54,
+    backgroundColor: "#eef8f3",
+    paddingTop: Platform.OS === "android" ? 44 : 54,
   },
   atmosphere: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#f3faf7',
-    overflow: 'hidden',
+    backgroundColor: "#f3faf7",
+    overflow: "hidden",
   },
   glow: {
-    position: 'absolute',
+    position: "absolute",
     borderRadius: 999,
     opacity: 0.5,
   },
@@ -261,54 +270,54 @@ const styles = StyleSheet.create({
     height: 330,
     left: -150,
     top: -150,
-    backgroundColor: '#9fe8c8',
+    backgroundColor: "#9fe8c8",
   },
   glowTopRight: {
     width: 300,
     height: 300,
     right: -150,
     top: 30,
-    backgroundColor: '#b8e0f0',
+    backgroundColor: "#b8e0f0",
   },
   glowBottom: {
     width: 420,
     height: 260,
     bottom: -160,
     left: -20,
-    backgroundColor: '#dcefc7',
+    backgroundColor: "#dcefc7",
   },
   shell: {
     flex: 1,
-    width: '100%',
+    width: "100%",
     maxWidth: 560,
-    alignSelf: 'center',
+    alignSelf: "center",
     paddingHorizontal: 20,
   },
   hero: {
     marginBottom: 26,
   },
   brand: {
-    color: '#1a2e2a',
+    color: "#1a2e2a",
     fontSize: 45,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: -1.8,
     lineHeight: 48,
     marginBottom: 8,
   },
   title: {
-    color: '#5a726b',
+    color: "#5a726b",
     fontSize: 23,
-    fontWeight: '600',
+    fontWeight: "600",
     letterSpacing: -0.4,
     marginBottom: 7,
   },
   lede: {
-    color: '#5a726b',
+    color: "#5a726b",
     fontSize: 16,
     lineHeight: 23,
   },
   composer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 9,
     marginBottom: 20,
   },
@@ -318,50 +327,50 @@ const styles = StyleSheet.create({
     height: 52,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: 'rgba(26, 46, 42, 0.12)',
+    borderColor: "rgba(26, 46, 42, 0.12)",
     borderRadius: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.84)',
-    color: '#1a2e2a',
+    backgroundColor: "rgba(255, 255, 255, 0.84)",
+    color: "#1a2e2a",
     fontSize: 16,
   },
   addButton: {
     height: 52,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 20,
     borderRadius: 14,
-    backgroundColor: '#0d9f6e',
+    backgroundColor: "#0d9f6e",
   },
   addButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   buttonDisabled: {
     opacity: 0.45,
   },
   buttonPressed: {
-    backgroundColor: '#0a7a54',
+    backgroundColor: "#0a7a54",
     transform: [{ scale: 0.97 }],
   },
   toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: 12,
     marginBottom: 14,
   },
   count: {
-    color: '#5a726b',
+    color: "#5a726b",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   filters: {
-    flexDirection: 'row',
+    flexDirection: "row",
     padding: 3,
     borderWidth: 1,
-    borderColor: 'rgba(26, 46, 42, 0.12)',
+    borderColor: "rgba(26, 46, 42, 0.12)",
     borderRadius: 999,
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
+    backgroundColor: "rgba(255, 255, 255, 0.6)",
   },
   filterButton: {
     paddingHorizontal: 12,
@@ -369,15 +378,15 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   filterActive: {
-    backgroundColor: '#1a2e2a',
+    backgroundColor: "#1a2e2a",
   },
   filterText: {
-    color: '#5a726b',
+    color: "#5a726b",
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   filterTextActive: {
-    color: '#fff',
+    color: "#fff",
   },
   todoList: {
     flex: 1,
@@ -388,91 +397,91 @@ const styles = StyleSheet.create({
   },
   item: {
     minHeight: 58,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     paddingLeft: 16,
     paddingRight: 10,
     paddingVertical: 11,
     borderWidth: 1,
-    borderColor: 'rgba(26, 46, 42, 0.12)',
+    borderColor: "rgba(26, 46, 42, 0.12)",
     borderRadius: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.84)',
+    backgroundColor: "rgba(255, 255, 255, 0.84)",
   },
   itemDone: {
-    borderColor: 'transparent',
-    backgroundColor: 'rgba(255, 255, 255, 0.46)',
+    borderColor: "transparent",
+    backgroundColor: "rgba(255, 255, 255, 0.46)",
   },
   todoContent: {
     flex: 1,
     minWidth: 0,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     gap: 12,
   },
   checkbox: {
     width: 21,
     height: 21,
     marginTop: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     borderWidth: 2,
-    borderColor: '#8fb5a6',
+    borderColor: "#8fb5a6",
     borderRadius: 6,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   checkboxChecked: {
-    borderColor: '#0d9f6e',
-    backgroundColor: '#0d9f6e',
+    borderColor: "#0d9f6e",
+    backgroundColor: "#0d9f6e",
   },
   checkmark: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: "900",
     lineHeight: 16,
   },
   todoText: {
     flex: 1,
-    color: '#1a2e2a',
+    color: "#1a2e2a",
     fontSize: 16,
     lineHeight: 23,
   },
   todoTextDone: {
-    color: '#5a726b',
+    color: "#5a726b",
     opacity: 0.7,
-    textDecorationLine: 'line-through',
+    textDecorationLine: "line-through",
   },
   deleteButton: {
     width: 34,
     height: 34,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     borderRadius: 8,
   },
   deleteButtonPressed: {
-    backgroundColor: '#fde8e5',
+    backgroundColor: "#fde8e5",
   },
   deleteText: {
-    color: '#5a726b',
+    color: "#5a726b",
     fontSize: 25,
     lineHeight: 27,
   },
   empty: {
     marginTop: 24,
-    color: '#5a726b',
-    textAlign: 'center',
+    color: "#5a726b",
+    textAlign: "center",
   },
   clearButton: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingVertical: 13,
     marginBottom: 12,
     borderRadius: 14,
   },
   clearButtonPressed: {
-    backgroundColor: '#fde8e5',
+    backgroundColor: "#fde8e5",
   },
   clearText: {
-    color: '#5a726b',
-    fontWeight: '600',
+    color: "#5a726b",
+    fontWeight: "600",
   },
 });
