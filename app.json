@@ -11,6 +11,12 @@
     "android": {
       "package": "com.clearlist.mobile",
       "softwareKeyboardLayoutMode": "resize"
-    }
+    },
+    "plugins": [
+      [
+        "rn-pendo-sdk",
+        { "ios-scheme": "pendo-ba93fc21", "android-scheme": "pendo-ba93fc21" }
+      ]
+    ]
   }
 }
